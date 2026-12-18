@@ -2358,6 +2358,8 @@ class WGCNA(GeneExp):
 
     @staticmethod
     def clustOrder(distM, greyLast=True, greyName="MEgrey"):
+        if distM.shape == (1, 1):
+            return [0]
         distNames = distM.index
         # distM = distM.values
         greyInd = np.where(greyName == distNames)[0].tolist()
