@@ -1919,7 +1919,7 @@ class WGCNA(GeneExp):
         fin = [v is not None for v in nLabels.Value]
         colors[np.where(np.logical_not(fin))[0].tolist()] = naColor
         finLabels = nLabels.loc[fin, :]
-        colors[fin] = [extColorSeq[x] for x in finLabels.Value]
+        colors[fin] = [naColor if zeroIsGrey and x == 0 else extColorSeq[x] for x in finLabels.Value]
 
         return colors
 
