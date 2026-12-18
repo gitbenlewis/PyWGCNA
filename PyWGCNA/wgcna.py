@@ -1852,11 +1852,11 @@ class WGCNA(GeneExp):
             else:
                 SizeRank = [1]
             for i in range(len(NumLabs)):
-                OrdNumLabs.Value[i] = SizeRank[NumLabs[i] - 1]
+                OrdNumLabs.loc[i, 'Value'] = SizeRank[NumLabs[i] - 1]
         else:
             SizeRank = stats.rankdata(-1 * Sizes, method='ordinal')
             for i in range(len(NumLabs)):
-                OrdNumLabs.Value[i] = SizeRank[NumLabs[i] - 1]
+                OrdNumLabs.loc[i, 'Value'] = SizeRank[NumLabs[i] - 1]
 
         print("\tDone..\n")
 
